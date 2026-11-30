@@ -20,8 +20,8 @@ https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-202
 *******************************************************************************
 ### What is the SHA256 hash of your final SHIM binary?
 *******************************************************************************
-2359afa4d7fcc060772424443af215ffef563acd64e3c0817456084bf25e90a0  shimia32.efi
-f2cc8270cf2af0558bfa118d9c0862c25cacda7836b7c0d9dda578b3cf0ce740  shimx64.efi
+e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  shimia32.efi
+f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  shimx64.efi
 
 *******************************************************************************
 ### What is the link to your previous shim review request (if any, otherwise N/A)?

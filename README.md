@@ -236,7 +236,7 @@ As below,
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 grub,5,Free Software Foundation,grub,2.12,https://www.gnu.org/software/grub/
 grub.sle,1,SUSE Linux Enterprise,grub2,2.12,mail:security-team@suse.de
-grub.OTZENworks,1,OpenText,grub2,2.12-ZENworks1,https://www.opentext.com/
+grub.OTZENworks,2,OpenText,grub2,2.12-ZENworks1,https://www.opentext.com/
 
 
 
@@ -316,14 +316,18 @@ No changes.
 *******************************************************************************
 ### What is the SHA256 hash of your final shim binary?
 *******************************************************************************
-2359afa4d7fcc060772424443af215ffef563acd64e3c0817456084bf25e90a0  shimia32.efi
-f2cc8270cf2af0558bfa118d9c0862c25cacda7836b7c0d9dda578b3cf0ce740  shimx64.efi
+e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  shimia32.efi
+f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  shimx64.efi
 
 *******************************************************************************
 ### How do you manage and protect the keys used in your shim?
 Describe the security strategy that is used for key protection. This can range from using hardware tokens like HSMs or Smartcards, air-gapped vaults, physical safes to other good practices.
 *******************************************************************************
 We moved to opentext CodeSEAL signing server. CodeSEAL will provide central management of our code signing process and make it more secure.
+
+We are using the Premium Tier of Azure Key Vault with is FIPS 140-3 Level 3 validated, see https://learn.microsoft.com/en-us/azure/key-vault/general/overview
+Access is limited to appropriate users (with MFA) for administration and signing access is provided to CodeSEAL account
+Access is also limited to specific ingress IPs
 
 *******************************************************************************
 ### Do you use EV certificates as embedded certificates in the shim?
@@ -338,7 +342,8 @@ if _yes_: does that certificate include the X509v3 Basic Constraints
 to say that it is a CA? See the [docs](./docs/) for more guidance
 about this.
 *******************************************************************************
-Yes.
+No.
+CA:False
 *******************************************************************************
 ### What certificates are embedded in your shim, and what are their key types and sizes?
 For each certificate embedded in your shim, state whether it is newly
@@ -367,13 +372,13 @@ Hint: run `objcopy --dump-section .sbat=/dev/stdout YOUR_EFI_BINARY` to get thes
 *******************************************************************************
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 shim,4,UEFI shim,shim,1,https://github.com/rhboot/shim
-shim.OTZENworks,1,OpenText,shim,16.1,https://www.opentext.com/
+shim.OTZENworks,2,OpenText,shim,16.1,https://www.opentext.com/
 
 grub:
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 grub,5,Free Software Foundation,grub,2.12,https://www.gnu.org/software/grub/
 grub.sle,1,SUSE Linux Enterprise,grub2,2.12,mail:security-team@suse.de
-grub.OTZENworks,1,OpenText,grub2,2.12-ZENworks1,https://www.opentext.com/
+grub.OTZENworks,2,OpenText,grub2,2.12-ZENworks1,https://www.opentext.com/
 
 *******************************************************************************
 ### If shim is loading GRUB2 bootloader, which modules are built into your signed GRUB2 image?
