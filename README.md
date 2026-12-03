@@ -135,7 +135,7 @@ Hint: If you attach all the patches and modifications that are being used to you
 
 You can also point to your custom git servers, where the code is hosted.
 *******************************************************************************
-https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261109
+https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261201
 
 *******************************************************************************
 ### What patches are being applied and why:
@@ -246,7 +246,7 @@ grub.OTZENworks,2,OpenText,grub2,2.12-ZENworks1,https://www.opentext.com/
 If you had no previous signed shim, say so here. Otherwise a simple _yes_ will do.
 *******************************************************************************
 Older shim hashes provided to Microsoft.
-We have not included ntfs module in grub2 and older grub2 with sbat < 3 will be disallowed, we are safe with older grub's.
+We have not included ntfs module in grub2 and older grub2 with sbat < 5 will be disallowed, we are safe with older grub's.
 
 *******************************************************************************
 ### If your boot chain of trust includes a Linux kernel:
@@ -287,7 +287,7 @@ This ensures that your new shim+GRUB2 can no longer chainload those older GRUB2 
 
 If this is your first application or you're using a new CA certificate, please say so here.
 *******************************************************************************
-We have not included ntfs module in grub2 and older grub2 with sbat < 3 will be disallowed, we are safe with older grub's.
+We have not included ntfs module in grub2 and older grub2 with sbat < 5 will be disallowed, we are safe with older grub's.
 
 *******************************************************************************
 ### Is the Dockerfile in your repository the recipe for reproducing the building of your shim binary?
@@ -316,8 +316,8 @@ No changes.
 *******************************************************************************
 ### What is the SHA256 hash of your final shim binary?
 *******************************************************************************
-e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  shimia32.efi
-f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  shimx64.efi
+8d7519cba9d9dd336477c06b804927286b86488b2a30f8f6f74e7467a4093ca9  shimia32.efi
+6d1d3f099a7c1f390625bedb36191c46926dd80361869f2adf89ff5fb475ccaf  shimx64.efi
 
 *******************************************************************************
 ### How do you manage and protect the keys used in your shim?
@@ -399,14 +399,14 @@ NA
 *******************************************************************************
 ### What is the origin and full version number of your bootloader (GRUB2 or systemd-boot or other)?
 *******************************************************************************
-https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261109/grub2
+https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261201/grub2
 
 *******************************************************************************
 ### If your shim launches any other components apart from your bootloader, please provide further details on what is launched.
 Hint: The most common case here will be a firmware updater like fwupd.
 *******************************************************************************
 In case of PXE boot, we launch our custom efi binary, which talks to our server and get the work details and loads WinPE(Windows Preboot Environment) or Suse-Linux based on the work type.
-
+The source of custom efi binary is available and validating the next level efi files using shimlock_verify.
 *******************************************************************************
 ### If your GRUB2 or systemd-boot launches any other binaries that are not the Linux kernel in SecureBoot mode, please provide further details on what is launched and how it enforces Secureboot lockdown.
 Skip this, if you're not using GRUB2 or systemd-boot.

@@ -2,11 +2,11 @@ DEPRECATED: The legacy builder is deprecated and will be removed in a future rel
             Install the buildx component to build images with BuildKit:
             https://docs.docker.com/go/buildx/
 
-Sending build context to Docker daemon  33.68MB
-Step 1/21 : FROM ubuntu:noble
+Sending build context to Docker daemon  33.39MB
+Step 1/21 : FROM --platform=linux/amd64 ubuntu:noble@sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a
  ---> 2b147973fd86
-Step 2/21 : RUN apt-get -qq update && DEBIAN_FRONTEND=noninteractive apt-get -qq --no-install-recommends install build-essential ca-certificates curl gpg gpg-agent git pesign
- ---> Running in 962e4e7676f2
+Step 2/21 : RUN apt-get -qq update && DEBIAN_FRONTEND=noninteractive apt-get -qq --no-install-recommends install build-essential ca-certificates curl gpg gpg-agent git pesign=116-7 binutils=2.42-4ubuntu2.11 gcc-13=13.3.0-6ubuntu2~24.04.1
+ ---> Running in 671666b6d839
 [91mdebconf: delaying package configuration, since apt-utils is not installed
 [0m(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4381 files and directories currently installed.)
 Preparing to unpack .../libc6_2.39-0ubuntu8.12_amd64.deb ...
@@ -36,11 +36,11 @@ Selecting previously unselected package openssl.
 Preparing to unpack .../05-openssl_3.0.13-0ubuntu3.16_amd64.deb ...
 Unpacking openssl (3.0.13-0ubuntu3.16) ...
 Selecting previously unselected package ca-certificates.
-Preparing to unpack .../06-ca-certificates_20260816ubuntu0.24.04.2_all.deb ...
-Unpacking ca-certificates (20260816ubuntu0.24.04.2) ...
+Preparing to unpack .../06-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) ...
 Selecting previously unselected package libexpat1:amd64.
-Preparing to unpack .../07-libexpat1_2.6.1-2ubuntu0.7_amd64.deb ...
-Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.7) ...
+Preparing to unpack .../07-libexpat1_2.6.1-2ubuntu0.8_amd64.deb ...
+Unpacking libexpat1:amd64 (2.6.1-2ubuntu0.8) ...
 Selecting previously unselected package libglib2.0-0t64:amd64.
 Preparing to unpack .../08-libglib2.0-0t64_2.80.0-6ubuntu3.10_amd64.deb ...
 Unpacking libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.10) ...
@@ -244,11 +244,11 @@ Selecting previously unselected package libbrotli1:amd64.
 Preparing to unpack .../73-libbrotli1_1.1.0-2ubuntu0.1_amd64.deb ...
 Unpacking libbrotli1:amd64 (1.1.0-2ubuntu0.1) ...
 Selecting previously unselected package libsasl2-modules-db:amd64.
-Preparing to unpack .../74-libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.1_amd64.deb ...
-Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.1) ...
+Preparing to unpack .../74-libsasl2-modules-db_2.1.28+dfsg1-5ubuntu3.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
 Selecting previously unselected package libsasl2-2:amd64.
-Preparing to unpack .../75-libsasl2-2_2.1.28+dfsg1-5ubuntu3.1_amd64.deb ...
-Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.1) ...
+Preparing to unpack .../75-libsasl2-2_2.1.28+dfsg1-5ubuntu3.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
 Selecting previously unselected package libldap2:amd64.
 Preparing to unpack .../76-libldap2_2.6.10+dfsg-0ubuntu0.24.04.1_amd64.deb ...
 Unpacking libldap2:amd64 (2.6.10+dfsg-0ubuntu0.24.04.1) ...
@@ -313,7 +313,7 @@ Selecting previously unselected package pesign.
 Preparing to unpack .../96-pesign_116-7_amd64.deb ...
 Unpacking pesign (116-7) ...
 Setting up pinentry-curses (1.2.1-3ubuntu5) ...
-Setting up libexpat1:amd64 (2.6.1-2ubuntu0.7) ...
+Setting up libexpat1:amd64 (2.6.1-2ubuntu0.8) ...
 Setting up libkeyutils1:amd64 (1.6.3-3build1) ...
 Setting up lto-disabled-list (47) ...
 Setting up libgdbm6t64:amd64 (1.23-5.1build1) ...
@@ -333,7 +333,7 @@ Setting up libsframe1:amd64 (2.42-4ubuntu2.11) ...
 Setting up libjansson4:amd64 (2.14-2build2) ...
 Setting up libeac3:amd64 (1.1.2+ds+git20220117+453c3d6b03a0-1.1build2) ...
 Setting up libkrb5support0:amd64 (1.20.1-6ubuntu2.12) ...
-Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
 Setting up libglib2.0-0t64:amd64 (2.80.0-6ubuntu3.10) ...
 No schema files found: doing nothing.
 Setting up rpcsvc-proto (1.4.2-0ubuntu7) ...
@@ -361,7 +361,7 @@ Setting up libatomic1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
 Setting up patch (2.7.6-7build3) ...
 Setting up libpcsclite1:amd64 (2.0.3-1build1) ...
 Setting up libk5crypto3:amd64 (1.20.1-6ubuntu2.12) ...
-Setting up libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.1) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-5ubuntu3.2) ...
 Setting up libubsan1:amd64 (14.2.0-4ubuntu2~24.04.1) ...
 Setting up libhwasan0:amd64 (14.2.0-4ubuntu2~24.04.1) ...
 Setting up libcrypt-dev:amd64 (1:4.4.36-4build1) ...
@@ -385,9 +385,9 @@ Setting up cpp-13-x86-64-linux-gnu (13.3.0-6ubuntu2~24.04.1) ...
 Setting up libnss3:amd64 (2:3.98-1ubuntu0.3) ...
 Setting up coolkey (1.1.0-16.1ubuntu2) ...
 Setting up opensc-pkcs11:amd64 (0.25.0~rc1-1ubuntu0.2) ...
-Setting up ca-certificates (20260816ubuntu0.24.04.2) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
 Updating certificates in /etc/ssl/certs...
-120 added, 0 removed; done.
+112 added, 0 removed; done.
 Running hooks in /etc/ca-certificates/update.d...
 done.
 Setting up perl (5.38.2-3.2ubuntu0.7) ...
@@ -428,20 +428,20 @@ update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mo
 update-alternatives: warning: skip creation of /usr/share/man/man1/c++.1.gz because associated file /usr/share/man/man1/g++.1.gz (of link group c++) doesn't exist
 Setting up build-essential (12.10ubuntu1) ...
 Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
- ---> Removed intermediate container 962e4e7676f2
- ---> eca19d1d1e6f
+ ---> Removed intermediate container 671666b6d839
+ ---> d8d3a997a908
 Step 3/21 : COPY . /shim-review
- ---> c5e4f013dc80
+ ---> 47e7b1616759
 Step 4/21 : RUN mkdir -p /shimx64 /shimia32
- ---> Running in b50e30090b59
- ---> Removed intermediate container b50e30090b59
- ---> 7548c9168021
+ ---> Running in 7b32d1614dcd
+ ---> Removed intermediate container 7b32d1614dcd
+ ---> c2ca9449deee
 Step 5/21 : RUN curl -L -O https://github.com/rhboot/shim/releases/download/16.1/shim-16.1.tar.bz2 && tar -xvjf shim-16.1.tar.bz2 -C /shimx64
- ---> Running in c9f43326d6f4
+ ---> Running in 8ff6d9d832ad
 [91m  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
                                  Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:[0m[91m-- --:--:-- --:--:--     0[0m[91m  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-[0m[91m100 2293k  100 2293k    0     0  4461k      0 --:--:-- --:--:-- --:--:-- 4461k
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0[0m[91m  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+[0m[91m100 2293k  100 2293k    0     0  3010k      0 --:--:-- --:--:-- --:--:-- 3010k
 [0mshim-16.1/
 shim-16.1/.clang-format
 shim-16.1/.github/
@@ -1589,32 +1589,32 @@ shim-16.1/utils.c
 shim-16.1/verify.c
 shim-16.1/version.c.in
 shim-16.1/version.h
- ---> Removed intermediate container c9f43326d6f4
- ---> a79713d22421
+ ---> Removed intermediate container 8ff6d9d832ad
+ ---> 46f181ce65bf
 Step 6/21 : RUN echo 46319cd228d8f2c06c744241c0f342412329a7c630436fce7f82cf6936b1d603 shim-16.1.tar.bz2 | sha256sum -c
- ---> Running in a23a440a471a
+ ---> Running in 312908d4c0f1
 shim-16.1.tar.bz2: OK
- ---> Removed intermediate container a23a440a471a
- ---> 14e3cdb4daf0
+ ---> Removed intermediate container 312908d4c0f1
+ ---> 2cfe1b6a9a60
 Step 7/21 : RUN echo ca5f80e82f3b80b622028f03ef23105c98ee1b6a25f52a59c823080a3202dd4b9962266489296e99f955eb92e36ce13e0b1d57f688350006bba45f2718f159fb shim-16.1.tar.bz2 | sha512sum -c
- ---> Running in 925ed9da4298
+ ---> Running in 4976684b05df
 shim-16.1.tar.bz2: OK
- ---> Removed intermediate container 925ed9da4298
- ---> a2cf356d0a6f
+ ---> Removed intermediate container 4976684b05df
+ ---> fffbe80f3430
 Step 8/21 : WORKDIR /shimx64/shim-16.1
- ---> Running in ce23db73e695
- ---> Removed intermediate container ce23db73e695
- ---> 9dec844ee12d
+ ---> Running in a03989264b0a
+ ---> Removed intermediate container a03989264b0a
+ ---> e0ef0903c61c
 Step 9/21 : RUN git apply /shim-review/patches/*.patch
- ---> Running in 4d2104dbccc5
- ---> Removed intermediate container 4d2104dbccc5
- ---> 783ac2527614
+ ---> Running in d36eeaead416
+ ---> Removed intermediate container d36eeaead416
+ ---> 0b6e274e039f
 Step 10/21 : RUN cp /shim-review/opentext.der /shimx64/shim-16.1/ && cp /shim-review/sbat.otzenworks.csv  /shimx64/shim-16.1/data/sbat.csv
- ---> Running in 0e414dbe8a85
- ---> Removed intermediate container 0e414dbe8a85
- ---> 36fcded6346d
+ ---> Running in 7cf75c4f86c2
+ ---> Removed intermediate container 7cf75c4f86c2
+ ---> 705127f663a4
 Step 11/21 : RUN make DEBUG=1 SBAT_AUTOMATIC_DATE=2025051000 ENABLE_SHIM_HASH=true VENDOR_CERT_FILE=opentext.der ARCH=x86_64 'DEFAULT_LOADER=\\\\otgrubx64.efi'
- ---> Running in 2c9f6f0f54f3
+ ---> Running in ea3006c037a6
 gcc -std=gnu11 -Og -g3 -Wall -Wextra -Wno-missing-field-initializers -Werror -o generate_sbat_var_defs /shimx64/shim-16.1/generate_sbat_var_defs.c
 ./generate_sbat_var_defs /shimx64/shim-16.1 > generated_sbat_var_defs.h
 sed	-e "s,@@VERSION@@,16.1," \
@@ -2265,18 +2265,18 @@ objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	--target efi-app-x86_64 fbx64.so fbx64.efi
 ./post-process-pe -vv  fbx64.efi
 validate_nx_compat():380: NX Compatibility flag is not set
- ---> Removed intermediate container 2c9f6f0f54f3
- ---> ba0170c15643
+ ---> Removed intermediate container ea3006c037a6
+ ---> d024dd747d15
 Step 12/21 : RUN mkdir -p /shim-16.1/build-x64 && cp shimx64.efi /shim-16.1/build-x64/
- ---> Running in 84a377813e3f
- ---> Removed intermediate container 84a377813e3f
- ---> c63c933c9f5d
+ ---> Running in 5a08379b3aac
+ ---> Removed intermediate container 5a08379b3aac
+ ---> 89259b116ee4
 Step 13/21 : WORKDIR /
- ---> Running in 4beb4107d2b5
- ---> Removed intermediate container 4beb4107d2b5
- ---> 4808f9ad30b5
+ ---> Running in 021e1e300fee
+ ---> Removed intermediate container 021e1e300fee
+ ---> 61239aa4bfb4
 Step 14/21 : RUN tar -xvjf shim-16.1.tar.bz2 -C /shimia32
- ---> Running in 04e179cda542
+ ---> Running in 7ee78ce9bc1a
 shim-16.1/
 shim-16.1/.clang-format
 shim-16.1/.github/
@@ -3424,22 +3424,22 @@ shim-16.1/utils.c
 shim-16.1/verify.c
 shim-16.1/version.c.in
 shim-16.1/version.h
- ---> Removed intermediate container 04e179cda542
- ---> c2a38000504f
+ ---> Removed intermediate container 7ee78ce9bc1a
+ ---> 978949d41b51
 Step 15/21 : WORKDIR /shimia32/shim-16.1
- ---> Running in 9703ad795fa9
- ---> Removed intermediate container 9703ad795fa9
- ---> e7a6042f0980
+ ---> Running in c84b11c8708d
+ ---> Removed intermediate container c84b11c8708d
+ ---> b3af66981a51
 Step 16/21 : RUN git apply /shim-review/patches/*.patch
- ---> Running in 4366d327f7f9
- ---> Removed intermediate container 4366d327f7f9
- ---> 9c9256c1228a
+ ---> Running in f7a4b2f0677b
+ ---> Removed intermediate container f7a4b2f0677b
+ ---> a44607a5647c
 Step 17/21 : RUN cp /shim-review/opentext.der /shimia32/shim-16.1 && cp /shim-review/sbat.otzenworks.csv  /shimia32/shim-16.1/data/sbat.csv
- ---> Running in 34d995995526
- ---> Removed intermediate container 34d995995526
- ---> fd8a38617cf8
+ ---> Running in 3f88f6d92922
+ ---> Removed intermediate container 3f88f6d92922
+ ---> 35afed2ec322
 Step 18/21 : RUN setarch linux32 && make DEBUG=1 SBAT_AUTOMATIC_DATE=2025051000 ENABLE_SHIM_HASH=true VENDOR_CERT_FILE=opentext.der ARCH=ia32 'DEFAULT_LOADER=\\\\otgrubia32.efi'
- ---> Running in f634d11f7892
+ ---> Running in 4e362346184f
 gcc -std=gnu11 -Og -g3 -Wall -Wextra -Wno-missing-field-initializers -Werror -o generate_sbat_var_defs /shimia32/shim-16.1/generate_sbat_var_defs.c
 ./generate_sbat_var_defs /shimia32/shim-16.1 > generated_sbat_var_defs.h
 sed	-e "s,@@VERSION@@,16.1," \
@@ -4088,25 +4088,25 @@ objcopy -D -j .text -j .sdata -j .data -j .data.ident \
 	--target efi-app-ia32 fbia32.so fbia32.efi
 ./post-process-pe -vv  fbia32.efi
 validate_nx_compat():380: NX Compatibility flag is not set
- ---> Removed intermediate container f634d11f7892
- ---> 5d3c54e6d96a
+ ---> Removed intermediate container 4e362346184f
+ ---> 4aaae6058521
 Step 19/21 : RUN mkdir -p /shim-16.1/build-ia32 && cp shimia32.efi /shim-16.1/build-ia32/
- ---> Running in bd1bc77ddd8f
- ---> Removed intermediate container bd1bc77ddd8f
- ---> b941299103da
+ ---> Running in daf407c604e8
+ ---> Removed intermediate container daf407c604e8
+ ---> de6d95b17468
 Step 20/21 : RUN sha256sum /shim-16.1/build-ia32/shimia32.efi /shim-review/shimia32.efi /shim-16.1/build-x64/shimx64.efi /shim-review/shimx64.efi
- ---> Running in 73a7f9bcb0fc
-e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  /shim-16.1/build-ia32/shimia32.efi
-e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  /shim-review/shimia32.efi
-f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  /shim-16.1/build-x64/shimx64.efi
-f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  /shim-review/shimx64.efi
- ---> Removed intermediate container 73a7f9bcb0fc
- ---> 8fb5f1ccc7ce
+ ---> Running in f35a862e1bc5
+8d7519cba9d9dd336477c06b804927286b86488b2a30f8f6f74e7467a4093ca9  /shim-16.1/build-ia32/shimia32.efi
+8d7519cba9d9dd336477c06b804927286b86488b2a30f8f6f74e7467a4093ca9  /shim-review/shimia32.efi
+6d1d3f099a7c1f390625bedb36191c46926dd80361869f2adf89ff5fb475ccaf  /shim-16.1/build-x64/shimx64.efi
+6d1d3f099a7c1f390625bedb36191c46926dd80361869f2adf89ff5fb475ccaf  /shim-review/shimx64.efi
+ ---> Removed intermediate container f35a862e1bc5
+ ---> 3c756345adf9
 Step 21/21 : RUN sha256sum /shim-16.1.tar.bz2 && sha512sum /shim-16.1.tar.bz2
- ---> Running in 746264f564f0
+ ---> Running in 74f9c0404ba8
 46319cd228d8f2c06c744241c0f342412329a7c630436fce7f82cf6936b1d603  /shim-16.1.tar.bz2
 ca5f80e82f3b80b622028f03ef23105c98ee1b6a25f52a59c823080a3202dd4b9962266489296e99f955eb92e36ce13e0b1d57f688350006bba45f2718f159fb  /shim-16.1.tar.bz2
- ---> Removed intermediate container 746264f564f0
- ---> 3bcf73f54d18
-Successfully built 3bcf73f54d18
+ ---> Removed intermediate container 74f9c0404ba8
+ ---> 300c5567977c
+Successfully built 300c5567977c
 Successfully tagged shim161:latest

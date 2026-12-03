@@ -1,4 +1,4 @@
-FROM ubuntu:noble@sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a
+FROM --platform=linux/amd64 ubuntu:noble@sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a
 
 
 RUN apt-get -qq update && DEBIAN_FRONTEND=noninteractive apt-get -qq --no-install-recommends install build-essential ca-certificates curl gpg gpg-agent git pesign=116-7 binutils=2.42-4ubuntu2.11 gcc-13=13.3.0-6ubuntu2~24.04.1

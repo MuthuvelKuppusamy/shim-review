@@ -15,13 +15,13 @@ check that case and mention this in your submission.)
 *******************************************************************************
 ### What is the link to your tag in a repo cloned from rhboot/shim-review?
 *******************************************************************************
-https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261109
+https://github.com/MuthuvelKuppusamy/shim-review/tree/opentext-shim-x64-ia32-20261201
 
 *******************************************************************************
 ### What is the SHA256 hash of your final SHIM binary?
 *******************************************************************************
-e17141409ba9629398dd456f773ed55c30860a6ef84781b441c90d0cee651c05  shimia32.efi
-f0876b306744b011b1b45260d4aaad2f2959097ba2ccacc8d23bdd4717061535  shimx64.efi
+8d7519cba9d9dd336477c06b804927286b86488b2a30f8f6f74e7467a4093ca9  shimia32.efi
+6d1d3f099a7c1f390625bedb36191c46926dd80361869f2adf89ff5fb475ccaf  shimx64.efi
 
 *******************************************************************************
 ### What is the link to your previous shim review request (if any, otherwise N/A)?
